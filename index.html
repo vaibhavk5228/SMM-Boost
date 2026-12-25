@@ -1,26 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080914">
-  <meta name="description" content="BOOSTLY - Premium Social Media Growth Dashboard">
+  <meta name="description" content="BOOSTLY - Premium Social Growth Platform">
   <title>BOOSTLY | Social Growth Platform</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
   <canvas id="boostly-snow"></canvas>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
   <div class="ambient ambient-three"></div>
 
   <div class="app-shell">
+
     <aside class="sidebar" id="sidebar">
       <div class="brand">
         <div class="brand-icon">B</div>
@@ -32,7 +32,7 @@
 
       <div class="profile-card">
         <div class="avatar">B</div>
-        <div>
+        <div class="profile-info">
           <strong>Welcome back!</strong>
           <small>Demo Account</small>
         </div>
@@ -68,7 +68,7 @@
     <main class="main-content">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="icon-button menu-toggle" id="menuToggle">☰</button>
+          <button class="icon-button menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
           <div>
             <div class="breadcrumb">Workspace / <strong id="crumb">Overview</strong></div>
             <h1 id="pageHeading">Dashboard Overview</h1>
@@ -77,13 +77,14 @@
 
         <div class="topbar-right">
           <div class="status-pill"><span></span> All systems operational</div>
-          <button class="icon-button notification-button" id="notificationBtn">♧</button>
+          <button class="icon-button" id="notificationBtn" aria-label="Notifications">♧</button>
           <div class="top-avatar">B</div>
         </div>
       </header>
 
       <div class="content-wrapper">
 
+        <!-- DASHBOARD -->
         <section class="page active" id="page-dashboard">
           <div class="hero-banner">
             <div class="hero-content">
@@ -92,6 +93,7 @@
               <p>Manage your campaigns, track orders and grow your digital presence from one powerful dashboard.</p>
               <a href="#new-order" class="primary-btn">Create New Order <span>↗</span></a>
             </div>
+
             <div class="hero-orbit">
               <div class="orbit orbit-one"></div>
               <div class="orbit orbit-two"></div>
@@ -128,9 +130,13 @@
 
           <div class="dashboard-grid">
             <div class="panel recent-panel">
-              <div class="panel-heading"><div><h3>Recent Orders</h3><p>Your latest activity</p></div><a href="#orders">View all →</a></div>
+              <div class="panel-heading">
+                <div><h3>Recent Orders</h3><p>Your latest activity</p></div>
+                <a href="#orders">View all →</a>
+              </div>
               <div id="recentOrders" class="recent-orders"></div>
             </div>
+
             <div class="panel quick-panel">
               <div class="panel-heading"><div><h3>Quick Actions</h3><p>Get things done faster</p></div></div>
               <a href="#new-order" class="quick-action"><span class="quick-icon purple">＋</span><span><strong>Create an order</strong><small>Start a new campaign</small></span><b>→</b></a>
@@ -140,8 +146,11 @@
           </div>
         </section>
 
+        <!-- NEW ORDER -->
         <section class="page" id="page-new-order">
-          <div class="section-heading"><div><span class="eyebrow">CAMPAIGN MANAGEMENT</span><h2>Create a new order</h2><p>Choose a service and configure your campaign.</p></div></div>
+          <div class="section-heading">
+            <div><span class="eyebrow">CAMPAIGN MANAGEMENT</span><h2>Create a new order</h2><p>Choose a service and configure your campaign.</p></div>
+          </div>
 
           <div class="order-layout">
             <div class="panel form-panel">
@@ -152,7 +161,8 @@
                   <label for="platformSelect">Select Platform</label>
                   <select id="platformSelect" required>
                     <option value="">Choose a platform</option>
-                    <option>Instagram</option><option>YouTube</option><option>Facebook</option><option>TikTok</option><option>Telegram</option><option>X (Twitter)</option>
+                    <option>Instagram</option><option>YouTube</option><option>Facebook</option>
+                    <option>TikTok</option><option>Telegram</option><option>X (Twitter)</option>
                   </select>
                 </div>
 
@@ -198,43 +208,74 @@
           </div>
         </section>
 
+        <!-- SERVICES -->
         <section class="page" id="page-services">
           <div class="section-heading"><div><span class="eyebrow">SERVICE DIRECTORY</span><h2>Explore our services</h2><p>Find the right solution for your social media goals.</p></div></div>
           <div class="panel catalog-panel">
             <div class="catalog-toolbar">
               <input type="search" id="serviceSearch" placeholder="Search services...">
-              <select id="serviceFilter"><option value="">All platforms</option><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>TikTok</option><option>Telegram</option><option>X (Twitter)</option></select>
+              <select id="serviceFilter">
+                <option value="">All platforms</option><option>Instagram</option><option>YouTube</option>
+                <option>Facebook</option><option>TikTok</option><option>Telegram</option><option>X (Twitter)</option>
+              </select>
             </div>
             <div id="serviceCatalog" class="service-catalog"></div>
           </div>
         </section>
 
+        <!-- ORDER HISTORY -->
         <section class="page" id="page-orders">
           <div class="section-heading"><div><span class="eyebrow">ORDER MANAGEMENT</span><h2>Order history</h2><p>Track and manage all your campaigns.</p></div></div>
           <div class="panel table-panel">
-            <div class="panel-heading"><div><h3>All Orders</h3><p id="orderCount">0 orders found</p></div><select id="orderStatusFilter"><option value="">All statuses</option><option>Pending</option><option>In progress</option><option>Completed</option><option>Cancelled</option></select></div>
-            <div class="table-scroll"><table><thead><tr><th>ORDER ID</th><th>SERVICE</th><th>QUANTITY</th><th>CHARGE</th><th>STATUS</th><th>DATE</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
+            <div class="panel-heading">
+              <div><h3>All Orders</h3><p id="orderCount">0 orders found</p></div>
+              <select id="orderStatusFilter">
+                <option value="">All statuses</option><option>Pending</option><option>In progress</option>
+                <option>Completed</option><option>Cancelled</option>
+              </select>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>ORDER ID</th><th>SERVICE</th><th>QUANTITY</th><th>CHARGE</th><th>STATUS</th><th>DATE</th></tr></thead>
+                <tbody id="ordersTable"></tbody>
+              </table>
+            </div>
           </div>
         </section>
 
+        <!-- WALLET -->
         <section class="page" id="page-wallet">
           <div class="section-heading"><div><span class="eyebrow">PAYMENT CENTER</span><h2>Wallet & funds</h2><p>Manage your demo wallet balance.</p></div></div>
           <div class="wallet-layout">
-            <div class="wallet-card"><span>AVAILABLE BALANCE</span><h2 id="walletBalance">₹0.00</h2><p>Demo account wallet</p><div class="wallet-decoration">₹</div></div>
-            <div class="panel add-funds-panel"><div class="panel-heading"><div><h3>Add funds</h3><p>Select a demo amount</p></div></div>
-              <div class="amount-options"><button data-amount="100">₹100</button><button data-amount="250">₹250</button><button data-amount="500">₹500</button><button data-amount="1000">₹1,000</button></div>
+            <div class="wallet-card">
+              <span>AVAILABLE BALANCE</span><h2 id="walletBalance">₹0.00</h2>
+              <p>Demo account wallet</p><div class="wallet-decoration">₹</div>
+            </div>
+            <div class="panel add-funds-panel">
+              <div class="panel-heading"><div><h3>Add funds</h3><p>Select a demo amount</p></div></div>
+              <div class="amount-options">
+                <button type="button" data-amount="100">₹100</button>
+                <button type="button" data-amount="250">₹250</button>
+                <button type="button" data-amount="500">₹500</button>
+                <button type="button" data-amount="1000">₹1,000</button>
+              </div>
               <div class="form-group"><label for="customAmount">Custom amount</label><input type="number" id="customAmount" placeholder="Enter amount" min="1"></div>
-              <button class="primary-btn full-btn" id="addFundsBtn">Add to Demo Wallet →</button>
+              <button class="primary-btn full-btn" id="addFundsBtn" type="button">Add to Demo Wallet →</button>
               <small class="demo-note">Demo only. No real payment is collected.</small>
             </div>
           </div>
-          <div class="panel transaction-panel"><div class="panel-heading"><div><h3>Transaction History</h3><p>Your recent wallet activity</p></div></div><div id="transactionsList"></div></div>
+          <div class="panel transaction-panel">
+            <div class="panel-heading"><div><h3>Transaction History</h3><p>Your recent wallet activity</p></div></div>
+            <div id="transactionsList"></div>
+          </div>
         </section>
 
+        <!-- SUPPORT -->
         <section class="page" id="page-support">
           <div class="section-heading"><div><span class="eyebrow">WE'RE HERE TO HELP</span><h2>Support center</h2><p>Send a message to our demo support desk.</p></div></div>
           <div class="support-layout">
-            <div class="panel support-form-panel"><div class="panel-heading"><div><h3>Create a support ticket</h3><p>Describe how we can help.</p></div></div>
+            <div class="panel support-form-panel">
+              <div class="panel-heading"><div><h3>Create a support ticket</h3><p>Describe how we can help.</p></div></div>
               <form id="supportForm">
                 <div class="form-group"><label for="ticketSubject">Subject</label><input id="ticketSubject" placeholder="Briefly describe your issue" required></div>
                 <div class="form-group"><label for="ticketTopic">Topic</label><select id="ticketTopic" required><option value="">Choose a topic</option><option>Order issue</option><option>Payment issue</option><option>Service inquiry</option><option>Other</option></select></div>
@@ -242,10 +283,14 @@
                 <button class="primary-btn" type="submit">Submit Ticket →</button>
               </form>
             </div>
-            <div class="panel tickets-panel"><div class="panel-heading"><div><h3>Your Tickets</h3><p>Previous support requests</p></div></div><div id="ticketsList"></div></div>
+            <div class="panel tickets-panel">
+              <div class="panel-heading"><div><h3>Your Tickets</h3><p>Previous support requests</p></div></div>
+              <div id="ticketsList"></div>
+            </div>
           </div>
         </section>
 
+        <!-- FAQ -->
         <section class="page" id="page-faq">
           <div class="section-heading"><div><span class="eyebrow">HELP & INFORMATION</span><h2>Frequently asked questions</h2><p>Quick answers to common questions.</p></div></div>
           <div class="panel faq-panel">
@@ -257,23 +302,30 @@
           </div>
         </section>
 
-        <footer class="main-footer"><span>© 2026 BOOSTLY. All rights reserved.</span><span>Built for smarter social growth. ✦</span></footer>
+        <footer class="main-footer">
+          <span>© 2026 BOOSTLY. All rights reserved.</span>
+          <span>Built for smarter social growth. ✦</span>
+        </footer>
       </div>
     </main>
   </div>
 
+  <!-- ORDER CONFIRMATION -->
   <div class="modal-overlay" id="confirmModal">
     <div class="modal">
-      <button class="modal-close" id="modalClose">×</button>
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
       <div class="modal-symbol">✦</div>
       <h2>Confirm your order</h2>
       <p>Please review your order details before confirming.</p>
       <div id="modalDetails"></div>
-      <div class="modal-actions"><button class="secondary-btn" id="cancelOrder">Go Back</button><button class="primary-btn" id="confirmOrder">Confirm Order</button></div>
+      <div class="modal-actions">
+        <button class="secondary-btn" id="cancelOrder">Go Back</button>
+        <button class="primary-btn" id="confirmOrder">Confirm Order</button>
+      </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
 </html>

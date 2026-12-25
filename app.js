@@ -1,150 +1,217 @@
+"use strict";
+
+/* =========================================
+   BOOSTLY - DEMO APPLICATION
+========================================= */
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 const services = [
-  {id:101,platform:'Instagram',category:'Followers',name:'Instagram Followers · Standard',rate:42,min:100,max:50000,desc:'A standard follower growth package for public Instagram profiles.'},
-  {id:102,platform:'Instagram',category:'Likes',name:'Instagram Likes · Premium',rate:18,min:50,max:100000,desc:'A sample likes package for eligible public posts.'},
-  {id:103,platform:'Instagram',category:'Views',name:'Instagram Reel Views',rate:7,min:500,max:500000,desc:'A demo reel views package with a broad quantity range.'},
-  {id:201,platform:'YouTube',category:'Subscribers',name:'YouTube Subscribers · Standard',rate:390,min:50,max:10000,desc:'A sample channel subscriber package. Channel must be public.'},
-  {id:202,platform:'YouTube',category:'Views',name:'YouTube Video Views',rate:24,min:500,max:1000000,desc:'A demo video views package for public video URLs.'},
-  {id:203,platform:'YouTube',category:'Likes',name:'YouTube Likes',rate:55,min:100,max:50000,desc:'A sample engagement package for public videos.'},
-  {id:301,platform:'Facebook',category:'Page Likes',name:'Facebook Page Likes',rate:75,min:100,max:50000,desc:'A demo page likes package for public Facebook pages.'},
-  {id:302,platform:'Facebook',category:'Video Views',name:'Facebook Video Views',rate:12,min:500,max:500000,desc:'A sample view package for eligible public videos.'},
-  {id:401,platform:'TikTok',category:'Followers',name:'TikTok Followers',rate:115,min:100,max:50000,desc:'A sample follower package for public TikTok profiles.'},
-  {id:402,platform:'TikTok',category:'Views',name:'TikTok Video Views',rate:5,min:1000,max:1000000,desc:'A demo views package for public TikTok videos.'},
-  {id:501,platform:'Telegram',category:'Members',name:'Telegram Channel Members',rate:160,min:100,max:50000,desc:'A sample member package for public Telegram channels.'},
-  {id:601,platform:'X (Twitter)',category:'Followers',name:'X Profile Followers',rate:210,min:100,max:25000,desc:'A demo follower package for public X profiles.'}
+  { id: 101, platform: "Instagram", category: "Followers", name: "Instagram Followers · Standard", rate: 42, min: 100, max: 50000, desc: "A standard follower growth package for public Instagram profiles." },
+  { id: 102, platform: "Instagram", category: "Likes", name: "Instagram Likes · Premium", rate: 18, min: 50, max: 100000, desc: "A sample likes package for eligible public posts." },
+  { id: 103, platform: "Instagram", category: "Views", name: "Instagram Reel Views", rate: 7, min: 500, max: 500000, desc: "A demo reel views package with a broad quantity range." },
+  { id: 104, platform: "Instagram", category: "Comments", name: "Instagram Custom Comments", rate: 95, min: 10, max: 5000, desc: "A sample custom comments package for public posts." },
+
+  { id: 201, platform: "YouTube", category: "Subscribers", name: "YouTube Subscribers · Standard", rate: 390, min: 50, max: 10000, desc: "A sample channel subscriber package. Channel must be public." },
+  { id: 202, platform: "YouTube", category: "Views", name: "YouTube Video Views", rate: 24, min: 500, max: 1000000, desc: "A demo video views package for public video URLs." },
+  { id: 203, platform: "YouTube", category: "Likes", name: "YouTube Likes", rate: 55, min: 100, max: 50000, desc: "A sample engagement package for public videos." },
+
+  { id: 301, platform: "Facebook", category: "Page Likes", name: "Facebook Page Likes", rate: 75, min: 100, max: 50000, desc: "A demo page likes package for public Facebook pages." },
+  { id: 302, platform: "Facebook", category: "Video Views", name: "Facebook Video Views", rate: 12, min: 500, max: 500000, desc: "A sample view package for eligible public videos." },
+  { id: 303, platform: "Facebook", category: "Followers", name: "Facebook Page Followers", rate: 90, min: 100, max: 30000, desc: "A sample follower package for public Facebook pages." },
+
+  { id: 401, platform: "TikTok", category: "Followers", name: "TikTok Followers", rate: 115, min: 100, max: 50000, desc: "A sample follower package for public TikTok profiles." },
+  { id: 402, platform: "TikTok", category: "Views", name: "TikTok Video Views", rate: 5, min: 1000, max: 1000000, desc: "A demo views package for public TikTok videos." },
+  { id: 403, platform: "TikTok", category: "Likes", name: "TikTok Likes", rate: 25, min: 100, max: 100000, desc: "A sample likes package for public TikTok videos." },
+
+  { id: 501, platform: "Telegram", category: "Members", name: "Telegram Channel Members", rate: 160, min: 100, max: 50000, desc: "A sample member package for public Telegram channels." },
+  { id: 502, platform: "Telegram", category: "Views", name: "Telegram Post Views", rate: 35, min: 500, max: 100000, desc: "A demo views package for public Telegram posts." },
+
+  { id: 601, platform: "X (Twitter)", category: "Followers", name: "X Profile Followers", rate: 210, min: 100, max: 25000, desc: "A demo follower package for public X profiles." },
+  { id: 602, platform: "X (Twitter)", category: "Likes", name: "X Post Likes", rate: 65, min: 100, max: 50000, desc: "A sample engagement package for public X posts." }
 ];
 
-const read = (key, fallback) => {
+/* =========================================
+   STORAGE
+========================================= */
+
+function readStorage(key, fallback) {
   try {
-    return JSON.parse(localStorage.getItem('boostly_' + key)) ?? fallback;
-  } catch {
+    const value = localStorage.getItem("boostly_" + key);
+    return value === null ? fallback : JSON.parse(value);
+  } catch (error) {
+    console.warn("Storage read error:", error);
     return fallback;
   }
-};
+}
 
-const save = (key, value) => {
-  localStorage.setItem('boostly_' + key, JSON.stringify(value));
-};
+function saveStorage(key, value) {
+  try {
+    localStorage.setItem("boostly_" + key, JSON.stringify(value));
+  } catch (error) {
+    console.warn("Storage save error:", error);
+    showToast("Could not save data in this browser.");
+  }
+}
 
-const money = n => '₹' + Number(n || 0).toLocaleString('en-IN', {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2
-});
+let orders = readStorage("orders", []);
+let balance = Number(readStorage("balance", 0)) || 0;
+let transactions = readStorage("transactions", []);
+let tickets = readStorage("tickets", []);
 
-const dateText = d => new Date(d).toLocaleDateString('en-IN', {
-  day: '2-digit',
-  month: 'short',
-  year: 'numeric'
-});
-
-const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;'
-}[c]));
-
-let orders = read('orders', []);
-let balance = read('balance', 0);
-let transactions = read('transactions', []);
-let tickets = read('tickets', []);
 let pendingOrder = null;
 let selectedAmount = 0;
+let toastTimer = null;
 
-function toast(message) {
-  const el = $('#toast');
-  if (!el) return;
+/* =========================================
+   HELPERS
+========================================= */
 
-  el.textContent = message;
-  el.classList.add('show');
-
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => {
-    el.classList.remove('show');
-  }, 2600);
+function money(amount) {
+  return "₹" + Number(amount || 0).toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
 }
 
-/* ---------------- NAVIGATION ---------------- */
+function dateText(date) {
+  return new Date(date).toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  });
+}
 
-function navigate() {
-  let page = (location.hash || '#dashboard').slice(1);
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
 
-  if (!$('#page-' + page)) {
-    page = 'dashboard';
+function showToast(message) {
+  const toast = $("#toast");
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2800);
+}
+
+function statusClass(status) {
+  return String(status).toLowerCase().replace(/\s+/g, "-");
+}
+
+/* =========================================
+   NAVIGATION - ALL 7 PAGES
+========================================= */
+
+const pageLabels = {
+  dashboard: "Overview",
+  "new-order": "New Order",
+  services: "Services",
+  orders: "Order History",
+  wallet: "Add Funds",
+  support: "Support Center",
+  faq: "FAQ"
+};
+
+function navigateTo(pageName) {
+  const page = pageLabels[pageName] ? pageName : "dashboard";
+
+  $$(".page").forEach(section => {
+    section.classList.toggle("active", section.id === "page-" + page);
+  });
+
+  $$(".nav-link").forEach(link => {
+    link.classList.toggle("active", link.dataset.page === page);
+  });
+
+  $("#crumb").textContent = pageLabels[page];
+  $("#pageHeading").textContent =
+    page === "dashboard" ? "Dashboard Overview" : pageLabels[page];
+
+  $("#sidebar").classList.remove("open");
+
+  if (page === "dashboard") renderDashboard();
+  if (page === "orders") renderOrders();
+  if (page === "wallet") renderWallet();
+  if (page === "services") renderCatalog();
+  if (page === "support") renderTickets();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function handleNavigation() {
+  const page = (window.location.hash || "#dashboard").slice(1);
+  navigateTo(page);
+}
+
+window.addEventListener("hashchange", handleNavigation);
+
+/*
+  Event delegation makes sidebar links, quick actions,
+  hero buttons and support links work consistently.
+*/
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+
+  const page = link.getAttribute("href").slice(1);
+  if (!pageLabels[page]) return;
+
+  event.preventDefault();
+
+  if (window.location.hash === "#" + page) {
+    navigateTo(page);
+  } else {
+    window.location.hash = page;
   }
-
-  $$('.page').forEach(p => {
-    p.classList.toggle('active', p.id === 'page-' + page);
-  });
-
-  $$('.nav-link').forEach(a => {
-    a.classList.toggle('active', a.dataset.page === page);
-  });
-
-  const labels = {
-    dashboard: 'Overview',
-    'new-order': 'New Order',
-    services: 'Services',
-    orders: 'Order History',
-    wallet: 'Add Funds',
-    support: 'Support Center',
-    faq: 'FAQ'
-  };
-
-  $('#crumb').textContent = labels[page] || 'Overview';
-  $('#pageHeading').textContent =
-    page === 'dashboard' ? 'Dashboard Overview' : labels[page];
-
-  $('#sidebar').classList.remove('open');
-
-  if (page === 'dashboard') renderDashboard();
-  if (page === 'orders') renderOrders();
-  if (page === 'wallet') renderWallet();
-  if (page === 'services') renderCatalog();
-  if (page === 'support') renderTickets();
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-window.addEventListener('hashchange', navigate);
-
-$('#menuToggle').addEventListener('click', () => {
-  $('#sidebar').classList.toggle('open');
 });
 
-$('#notificationBtn').addEventListener('click', () => {
-  toast('You’re all caught up!');
+$("#menuToggle").addEventListener("click", () => {
+  $("#sidebar").classList.toggle("open");
+});
+
+$("#notificationBtn").addEventListener("click", () => {
+  showToast("You're all caught up!");
 });
 
 /* Close mobile sidebar when clicking outside it */
-document.addEventListener('click', event => {
-  const sidebar = $('#sidebar');
-  const toggle = $('#menuToggle');
+document.addEventListener("click", event => {
+  const sidebar = $("#sidebar");
+  const menuButton = $("#menuToggle");
 
   if (
     window.innerWidth <= 760 &&
-    sidebar.classList.contains('open') &&
+    sidebar.classList.contains("open") &&
     !sidebar.contains(event.target) &&
-    !toggle.contains(event.target)
+    !menuButton.contains(event.target)
   ) {
-    sidebar.classList.remove('open');
+    sidebar.classList.remove("open");
   }
 });
 
-/* ---------------- DASHBOARD ---------------- */
+/* =========================================
+   DASHBOARD
+========================================= */
 
 function updateStats() {
-  const progress = orders.filter(o => o.status === 'In progress').length;
-  const completed = orders.filter(o => o.status === 'Completed').length;
+  const progress = orders.filter(order => order.status === "In progress").length;
+  const completed = orders.filter(order => order.status === "Completed").length;
 
-  $('#statOrders').textContent = orders.length;
-  $('#statProgress').textContent = progress;
-  $('#statCompleted').textContent = completed;
-  $('#statBalance').textContent = money(balance);
+  $("#statOrders").textContent = orders.length;
+  $("#statProgress").textContent = progress;
+  $("#statCompleted").textContent = completed;
+  $("#statBalance").textContent = money(balance);
 }
 
 function renderDashboard() {
@@ -152,17 +219,16 @@ function renderDashboard() {
 
   const recent = [...orders].reverse().slice(0, 4);
 
-  $('#recentOrders').innerHTML = recent.length
-    ? recent.map(o => `
+  $("#recentOrders").innerHTML = recent.length
+    ? recent.map(order => `
       <div class="recent-order">
-        <strong>${escapeHTML(o.service)}</strong>
-        <span class="status ${o.status.toLowerCase().replace(' ', '-')}">${escapeHTML(o.status)}</span>
-        <small>#${escapeHTML(o.id)} · ${Number(o.quantity).toLocaleString('en-IN')} units · ${money(o.charge)}</small>
+        <strong>${escapeHTML(order.service)}</strong>
+        <span class="status ${statusClass(order.status)}">${escapeHTML(order.status)}</span>
+        <small>#${escapeHTML(order.id)} · ${Number(order.quantity).toLocaleString("en-IN")} units · ${money(order.charge)}</small>
       </div>
-    `).join('')
+    `).join("")
     : `
       <div class="empty-state">
-        <span>▤</span>
         <strong>No orders yet</strong>
         <p>Your orders will show up here once you place one.</p>
         <a href="#new-order" class="small-btn">Create your first order</a>
@@ -170,139 +236,141 @@ function renderDashboard() {
     `;
 }
 
-/* ---------------- NEW ORDER ---------------- */
+/* =========================================
+   NEW ORDER - PLATFORM / CATEGORY / SERVICE
+========================================= */
 
 function fillCategories() {
-  const platform = $('#platformSelect').value;
+  const platform = $("#platformSelect").value;
 
   const categories = [
     ...new Set(
       services
-        .filter(s => s.platform === platform)
-        .map(s => s.category)
+        .filter(service => service.platform === platform)
+        .map(service => service.category)
     )
   ];
 
-  $('#categorySelect').innerHTML =
+  $("#categorySelect").innerHTML =
     '<option value="">Choose a category</option>' +
-    categories.map(c => `<option>${escapeHTML(c)}</option>`).join('');
+    categories.map(category =>
+      `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`
+    ).join("");
 
-  $('#serviceSelect').innerHTML =
+  $("#serviceSelect").innerHTML =
     '<option value="">Select a service</option>';
 
-  $('#quantity').value = '';
   resetServiceInfo();
 }
 
 function fillServices() {
-  const platform = $('#platformSelect').value;
-  const category = $('#categorySelect').value;
+  const platform = $("#platformSelect").value;
+  const category = $("#categorySelect").value;
 
-  const list = services.filter(s =>
-    s.platform === platform && s.category === category
+  const matchingServices = services.filter(service =>
+    service.platform === platform && service.category === category
   );
 
-  $('#serviceSelect').innerHTML =
+  $("#serviceSelect").innerHTML =
     '<option value="">Select a service</option>' +
-    list.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
+    matchingServices.map(service =>
+      `<option value="${service.id}">${escapeHTML(service.name)}</option>`
+    ).join("");
 
-  $('#quantity').value = '';
   resetServiceInfo();
 }
 
-function resetServiceInfo() {
-  const service = services.find(
-    s => s.id === Number($('#serviceSelect').value)
+function getSelectedService() {
+  return services.find(
+    service => service.id === Number($("#serviceSelect").value)
   );
+}
+
+function resetServiceInfo() {
+  const service = getSelectedService();
 
   if (!service) {
-    $('#serviceDescription').textContent =
-      'Service details, delivery limits and rate will appear here.';
+    $("#serviceDescription").textContent =
+      "Service details, delivery limits and rate will appear here.";
 
-    $('#quantityHint').textContent =
-      'Select a service to view limits.';
-
-    $('#quantity').removeAttribute('min');
-    $('#quantity').removeAttribute('max');
-
-    $('#charge').textContent = '₹0.00';
-    $('#summaryService').textContent = '—';
-    $('#summaryQty').textContent = '—';
-    $('#summaryRate').textContent = '—';
-    $('#summaryCharge').textContent = '₹0.00';
-
+    $("#quantityHint").textContent = "Select a service to view limits.";
+    $("#quantity").removeAttribute("min");
+    $("#quantity").removeAttribute("max");
+    $("#charge").textContent = money(0);
+    $("#summaryService").textContent = "—";
+    $("#summaryQty").textContent = "—";
+    $("#summaryRate").textContent = "—";
+    $("#summaryCharge").textContent = money(0);
     return;
   }
 
-  $('#serviceDescription').textContent = service.desc;
+  $("#serviceDescription").textContent = service.desc;
 
-  $('#quantityHint').textContent =
-    `Minimum: ${service.min.toLocaleString('en-IN')} · Maximum: ${service.max.toLocaleString('en-IN')}`;
+  $("#quantityHint").textContent =
+    `Minimum: ${service.min.toLocaleString("en-IN")} · Maximum: ${service.max.toLocaleString("en-IN")}`;
 
-  $('#quantity').min = service.min;
-  $('#quantity').max = service.max;
+  $("#quantity").min = service.min;
+  $("#quantity").max = service.max;
 
   updateCharge();
 }
 
 function updateCharge() {
-  const service = services.find(
-    s => s.id === Number($('#serviceSelect').value)
-  );
+  const service = getSelectedService();
+  const quantity = Number($("#quantity").value);
 
-  const quantity = Number($('#quantity').value);
+  const validQuantity = Number.isFinite(quantity) && quantity > 0;
+  const charge = service && validQuantity
+    ? service.rate * quantity / 1000
+    : 0;
 
-  const charge =
-    service && quantity > 0
-      ? service.rate * quantity / 1000
-      : 0;
-
-  $('#charge').textContent = money(charge);
-
-  $('#summaryService').textContent =
-    service ? service.name : '—';
-
-  $('#summaryQty').textContent =
-    quantity ? quantity.toLocaleString('en-IN') : '—';
-
-  $('#summaryRate').textContent =
-    service ? money(service.rate) + ' / 1K' : '—';
-
-  $('#summaryCharge').textContent = money(charge);
+  $("#charge").textContent = money(charge);
+  $("#summaryService").textContent = service ? service.name : "—";
+  $("#summaryQty").textContent = validQuantity
+    ? quantity.toLocaleString("en-IN")
+    : "—";
+  $("#summaryRate").textContent = service
+    ? money(service.rate) + " / 1K"
+    : "—";
+  $("#summaryCharge").textContent = money(charge);
 }
 
-$('#platformSelect').addEventListener('change', fillCategories);
-$('#categorySelect').addEventListener('change', fillServices);
-$('#serviceSelect').addEventListener('change', () => {
-  $('#quantity').value = '';
-  resetServiceInfo();
-});
-$('#quantity').addEventListener('input', updateCharge);
+$("#platformSelect").addEventListener("change", fillCategories);
+$("#categorySelect").addEventListener("change", fillServices);
+$("#serviceSelect").addEventListener("change", resetServiceInfo);
+$("#quantity").addEventListener("input", updateCharge);
 
-$('#orderForm').addEventListener('submit', event => {
+/* =========================================
+   ORDER REVIEW AND CONFIRMATION
+========================================= */
+
+$("#orderForm").addEventListener("submit", event => {
   event.preventDefault();
 
-  const service = services.find(
-    s => s.id === Number($('#serviceSelect').value)
-  );
-
-  const quantity = Number($('#quantity').value);
-  const link = $('#orderLink').value.trim();
+  const service = getSelectedService();
+  const quantity = Number($("#quantity").value);
+  const link = $("#orderLink").value.trim();
 
   if (!service) {
-    return toast('Please select a service.');
+    showToast("Please select a service.");
+    return;
   }
 
-  if (quantity < service.min || quantity > service.max) {
-    return toast(
-      `Quantity must be between ${service.min} and ${service.max}.`
-    );
+  if (!Number.isInteger(quantity) || quantity < service.min || quantity > service.max) {
+    showToast(`Quantity must be between ${service.min} and ${service.max}.`);
+    return;
+  }
+
+  if (!link) {
+    showToast("Please enter your target link.");
+    return;
   }
 
   const charge = service.rate * quantity / 1000;
 
   if (charge > balance) {
-    return toast('Insufficient demo wallet balance. Please add funds.');
+    showToast("Insufficient demo wallet balance. Please add funds.");
+    return;
   }
 
   pendingOrder = {
@@ -311,39 +379,43 @@ $('#orderForm').addEventListener('submit', event => {
     quantity,
     link,
     charge,
-    status: 'Pending'
+    status: "Pending"
   };
 
-  $('#modalDetails').innerHTML = `
+  $("#modalDetails").innerHTML = `
+    <div><strong>Platform:</strong> ${escapeHTML(service.platform)}</div>
     <div><strong>Service:</strong> ${escapeHTML(service.name)}</div>
-    <div><strong>Quantity:</strong> ${quantity.toLocaleString('en-IN')}</div>
+    <div><strong>Quantity:</strong> ${quantity.toLocaleString("en-IN")}</div>
     <div><strong>Target:</strong> ${escapeHTML(link)}</div>
     <div><strong>Charge:</strong> ${money(charge)}</div>
   `;
 
-  $('#confirmModal').classList.add('open');
+  $("#confirmModal").classList.add("open");
 });
 
 function closeModal() {
-  $('#confirmModal').classList.remove('open');
+  $("#confirmModal").classList.remove("open");
   pendingOrder = null;
 }
 
-$('#modalClose').addEventListener('click', closeModal);
-$('#cancelOrder').addEventListener('click', closeModal);
+$("#modalClose").addEventListener("click", closeModal);
+$("#cancelOrder").addEventListener("click", closeModal);
 
-$('#confirmModal').addEventListener('click', event => {
-  if (event.target.id === 'confirmModal') {
-    closeModal();
-  }
+$("#confirmModal").addEventListener("click", event => {
+  if (event.target.id === "confirmModal") closeModal();
 });
 
-$('#confirmOrder').addEventListener('click', () => {
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
+
+$("#confirmOrder").addEventListener("click", () => {
   if (!pendingOrder) return;
 
   if (pendingOrder.charge > balance) {
     closeModal();
-    return toast('Insufficient demo wallet balance.');
+    showToast("Insufficient demo wallet balance.");
+    return;
   }
 
   const order = {
@@ -356,322 +428,373 @@ $('#confirmOrder').addEventListener('click', () => {
   balance -= order.charge;
 
   transactions.push({
-    type: 'Order payment',
+    type: "Order payment",
     amount: -order.charge,
     date: new Date().toISOString()
   });
 
-  save('orders', orders);
-  save('balance', balance);
-  save('transactions', transactions);
+  saveStorage("orders", orders);
+  saveStorage("balance", balance);
+  saveStorage("transactions", transactions);
 
   closeModal();
 
-  $('#orderForm').reset();
+  $("#orderForm").reset();
   resetServiceInfo();
 
   renderDashboard();
-  toast('Your demo order has been created!');
+  updateStats();
 
-  location.hash = '#orders';
+  showToast("Your demo order has been created!");
+
+  window.location.hash = "#orders";
 });
 
-/* ---------------- ORDER HISTORY ---------------- */
+/* =========================================
+   ORDER HISTORY
+========================================= */
 
 function renderOrders() {
-  const filter = $('#orderStatusFilter').value;
+  const filter = $("#orderStatusFilter").value;
 
   const list = orders
-    .filter(o => !filter || o.status === filter)
+    .filter(order => !filter || order.status === filter)
     .slice()
     .reverse();
 
-  $('#orderCount').textContent = `${list.length} orders found`;
+  $("#orderCount").textContent = `${list.length} orders found`;
 
-  $('#ordersTable').innerHTML = list.length
-    ? list.map(o => `
+  $("#ordersTable").innerHTML = list.length
+    ? list.map(order => `
       <tr>
-        <td>#${escapeHTML(o.id)}</td>
-        <td>${escapeHTML(o.service)}</td>
-        <td>${Number(o.quantity).toLocaleString('en-IN')}</td>
-        <td>${money(o.charge)}</td>
-        <td>
-          <span class="status ${o.status.toLowerCase().replace(' ', '-')}">
-            ${escapeHTML(o.status)}
-          </span>
-        </td>
-        <td>${dateText(o.date)}</td>
+        <td>#${escapeHTML(order.id)}</td>
+        <td>${escapeHTML(order.service)}</td>
+        <td>${Number(order.quantity).toLocaleString("en-IN")}</td>
+        <td>${money(order.charge)}</td>
+        <td><span class="status ${statusClass(order.status)}">${escapeHTML(order.status)}</span></td>
+        <td>${dateText(order.date)}</td>
       </tr>
-    `).join('')
+    `).join("")
     : `<tr><td colspan="6"><div class="empty-state">No orders found.</div></td></tr>`;
 }
 
-$('#orderStatusFilter').addEventListener('change', renderOrders);
+$("#orderStatusFilter").addEventListener("change", renderOrders);
 
-/* ---------------- SERVICES CATALOG ---------------- */
+/* =========================================
+   SERVICES CATALOG
+========================================= */
 
 function renderCatalog() {
-  const search = $('#serviceSearch').value.toLowerCase();
-  const platform = $('#serviceFilter').value;
+  const search = $("#serviceSearch").value.trim().toLowerCase();
+  const platform = $("#serviceFilter").value;
 
-  const list = services.filter(s =>
-    (!platform || s.platform === platform) &&
-    (
-      s.name.toLowerCase().includes(search) ||
-      s.category.toLowerCase().includes(search)
-    )
-  );
+  const list = services.filter(service => {
+    const matchesPlatform = !platform || service.platform === platform;
 
-  $('#serviceCatalog').innerHTML = list.length
-    ? list.map(s => `
+    const searchableText = [
+      service.name,
+      service.category,
+      service.platform,
+      service.desc
+    ].join(" ").toLowerCase();
+
+    return matchesPlatform && searchableText.includes(search);
+  });
+
+  $("#serviceCatalog").innerHTML = list.length
+    ? list.map(service => `
       <article class="service-card">
         <div class="service-card-top">
-          <span class="platform-tag">${escapeHTML(s.platform)}</span>
-          <span class="platform-tag">${escapeHTML(s.category)}</span>
+          <span class="platform-tag">${escapeHTML(service.platform)}</span>
+          <span class="platform-tag">${escapeHTML(service.category)}</span>
         </div>
-
-        <h3>${escapeHTML(s.name)}</h3>
-        <p>${escapeHTML(s.desc)}</p>
-
+        <h3>${escapeHTML(service.name)}</h3>
+        <p>${escapeHTML(service.desc)}</p>
         <div class="service-card-bottom">
-          <strong>${money(s.rate)} <small>/ 1K</small></strong>
-          <button class="small-btn" data-order-service="${s.id}">
-            Order now →
-          </button>
+          <strong>${money(service.rate)} <small>/ 1K</small></strong>
+          <button class="small-btn" type="button" data-order-service="${service.id}">Order now →</button>
         </div>
       </article>
-    `).join('')
+    `).join("")
     : `<div class="empty-state">No matching services found.</div>`;
 }
 
-$('#serviceSearch').addEventListener('input', renderCatalog);
-$('#serviceFilter').addEventListener('change', renderCatalog);
+$("#serviceSearch").addEventListener("input", renderCatalog);
+$("#serviceFilter").addEventListener("change", renderCatalog);
 
-/* Event delegation keeps catalog buttons working after re-render */
-$('#serviceCatalog').addEventListener('click', event => {
-  const button = event.target.closest('[data-order-service]');
+/* Order Now button inside service catalog */
+$("#serviceCatalog").addEventListener("click", event => {
+  const button = event.target.closest("[data-order-service]");
   if (!button) return;
 
   const service = services.find(
-    s => s.id === Number(button.dataset.orderService)
+    item => item.id === Number(button.dataset.orderService)
   );
 
   if (!service) return;
 
-  location.hash = '#new-order';
+  window.location.hash = "#new-order";
 
-  $('#platformSelect').value = service.platform;
+  $("#platformSelect").value = service.platform;
   fillCategories();
 
-  $('#categorySelect').value = service.category;
+  $("#categorySelect").value = service.category;
   fillServices();
 
-  $('#serviceSelect').value = String(service.id);
+  $("#serviceSelect").value = String(service.id);
   resetServiceInfo();
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast("Service selected. Enter your order details.");
 });
 
-/* ---------------- WALLET ---------------- */
+/* =========================================
+   WALLET AND DEMO TRANSACTIONS
+========================================= */
 
 function renderWallet() {
-  $('#walletBalance').textContent = money(balance);
-  $('#statBalance').textContent = money(balance);
+  $("#walletBalance").textContent = money(balance);
+  $("#statBalance").textContent = money(balance);
 
-  $('#transactionsList').innerHTML = transactions.length
-    ? [...transactions].reverse().map(t => `
+  $("#transactionsList").innerHTML = transactions.length
+    ? [...transactions].reverse().map(transaction => `
       <div class="transaction-row">
         <span>
-          ${escapeHTML(t.type)}
-          <small>${dateText(t.date)}</small>
+          ${escapeHTML(transaction.type)}
+          <small>${dateText(transaction.date)}</small>
         </span>
-
-        <strong style="color:${t.amount >= 0 ? '#70dcb0' : '#ff9292'}">
-          ${t.amount >= 0 ? '+' : ''}${money(t.amount)}
+        <strong style="color:${transaction.amount >= 0 ? "#70dcb0" : "#ff9292"}">
+          ${transaction.amount >= 0 ? "+" : "-"}${money(Math.abs(transaction.amount))}
         </strong>
       </div>
-    `).join('')
+    `).join("")
     : `<div class="empty-state">No transactions yet.</div>`;
 }
 
-$$('[data-amount]').forEach(button => {
-  button.addEventListener('click', () => {
+$$("[data-amount]").forEach(button => {
+  button.addEventListener("click", () => {
     selectedAmount = Number(button.dataset.amount);
+    $("#customAmount").value = selectedAmount;
 
-    $('#customAmount').value = selectedAmount;
-
-    $$('[data-amount]').forEach(b => {
-      b.classList.toggle('selected', b === button);
+    $$("[data-amount]").forEach(item => {
+      item.classList.toggle("selected", item === button);
     });
   });
 });
 
-$('#customAmount').addEventListener('input', () => {
-  selectedAmount = Number($('#customAmount').value);
+$("#customAmount").addEventListener("input", () => {
+  selectedAmount = Number($("#customAmount").value);
 
-  $$('[data-amount]').forEach(button => {
+  $$("[data-amount]").forEach(button => {
     button.classList.toggle(
-      'selected',
+      "selected",
       Number(button.dataset.amount) === selectedAmount
     );
   });
 });
 
-$('#addFundsBtn').addEventListener('click', () => {
-  const amount = Number($('#customAmount').value || selectedAmount);
+$("#addFundsBtn").addEventListener("click", () => {
+  const amount = Number($("#customAmount").value || selectedAmount);
 
-  if (!Number.isFinite(amount) || amount < 1) {
-    return toast('Enter a valid amount.');
+  if (!Number.isFinite(amount) || amount <= 0) {
+    showToast("Enter a valid amount.");
+    return;
+  }
+
+  if (amount > 1000000) {
+    showToast("Maximum demo recharge is ₹10,00,000.");
+    return;
   }
 
   balance += amount;
 
   transactions.push({
-    type: 'Demo wallet credit',
+    type: "Demo wallet credit",
     amount,
     date: new Date().toISOString()
   });
 
-  save('balance', balance);
-  save('transactions', transactions);
+  saveStorage("balance", balance);
+  saveStorage("transactions", transactions);
 
-  $('#customAmount').value = '';
+  $("#customAmount").value = "";
   selectedAmount = 0;
 
-  $$('[data-amount]').forEach(b => {
-    b.classList.remove('selected');
+  $$("[data-amount]").forEach(button => {
+    button.classList.remove("selected");
   });
 
   renderWallet();
   updateStats();
 
-  toast(`${money(amount)} added to your demo wallet.`);
+  showToast(`${money(amount)} added to your demo wallet.`);
 });
 
-/* ---------------- SUPPORT TICKETS ---------------- */
+/* =========================================
+   SUPPORT TICKETS
+========================================= */
 
 function renderTickets() {
-  $('#ticketsList').innerHTML = tickets.length
-    ? [...tickets].reverse().map(t => `
+  $("#ticketsList").innerHTML = tickets.length
+    ? [...tickets].reverse().map(ticket => `
       <div class="ticket-item">
-        <strong>${escapeHTML(t.subject)}</strong>
+        <strong>${escapeHTML(ticket.subject)}</strong>
         <small>
-          ${escapeHTML(t.topic)} · ${dateText(t.date)} · ${escapeHTML(t.status)}
+          ${escapeHTML(ticket.topic)} · ${dateText(ticket.date)} · ${escapeHTML(ticket.status)}
         </small>
-        <p>${escapeHTML(t.message)}</p>
+        <p>${escapeHTML(ticket.message)}</p>
       </div>
-    `).join('')
+    `).join("")
     : `<div class="empty-state">You haven't created any tickets yet.</div>`;
 }
 
-$('#supportForm').addEventListener('submit', event => {
+$("#supportForm").addEventListener("submit", event => {
   event.preventDefault();
 
+  const subject = $("#ticketSubject").value.trim();
+  const topic = $("#ticketTopic").value;
+  const message = $("#ticketMessage").value.trim();
+
+  if (!subject || !topic || !message) {
+    showToast("Please complete all ticket fields.");
+    return;
+  }
+
   tickets.push({
-    subject: $('#ticketSubject').value.trim(),
-    topic: $('#ticketTopic').value,
-    message: $('#ticketMessage').value.trim(),
-    status: 'Open',
+    subject,
+    topic,
+    message,
+    status: "Open",
     date: new Date().toISOString()
   });
 
-  save('tickets', tickets);
+  saveStorage("tickets", tickets);
 
-  $('#supportForm').reset();
-
+  $("#supportForm").reset();
   renderTickets();
-  toast('Support ticket submitted successfully!');
+
+  showToast("Support ticket submitted successfully!");
 });
 
-/* ---------------- WINTER STAR ANIMATION ---------------- */
+/* =========================================
+   WINTER STAR ANIMATION
+========================================= */
 
 function initSnow() {
-  const canvas = $('#boostly-snow');
-  const ctx = canvas.getContext('2d');
+  const canvas = $("#boostly-snow");
+  if (!canvas) return;
 
-  let width;
-  let height;
-  let flakes = [];
+  const context = canvas.getContext("2d");
+  if (!context) return;
 
-  function resize() {
-    const ratio = window.devicePixelRatio || 1;
+  let width = 0;
+  let height = 0;
+  let stars = [];
+  let animationFrame = null;
 
-    canvas.width = window.innerWidth * ratio;
-    canvas.height = window.innerHeight * ratio;
+  const starCount = window.innerWidth < 700 ? 35 : 75;
 
-    canvas.style.width = window.innerWidth + 'px';
-    canvas.style.height = window.innerHeight + 'px';
+  function createStar(randomY = true) {
+    return {
+      x: Math.random() * width,
+      y: randomY ? Math.random() * height : -15,
+      size: Math.random() * 2 + 0.8,
+      speed: Math.random() * 0.65 + 0.25,
+      drift: Math.random() * 0.5 - 0.25,
+      opacity: Math.random() * 0.65 + 0.25,
+      rotation: Math.random() * Math.PI,
+      rotationSpeed: (Math.random() - 0.5) * 0.018
+    };
+  }
 
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  function resizeCanvas() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
 
     width = window.innerWidth;
     height = window.innerHeight;
 
-    flakes = Array.from({ length: 75 }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      size: Math.random() * 2.2 + 0.7,
-      speed: Math.random() * 0.8 + 0.35,
-      drift: Math.random() * 0.5 - 0.25,
-      opacity: Math.random() * 0.65 + 0.2,
-      rotation: Math.random() * Math.PI
-    }));
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    stars = Array.from(
+      { length: window.innerWidth < 700 ? 35 : 75 },
+      () => createStar(true)
+    );
   }
 
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
+  function drawStar(star) {
+    context.save();
 
-    flakes.forEach(f => {
-      f.y += f.speed;
-      f.x += f.drift + Math.sin(f.y * 0.012) * 0.25;
-      f.rotation += 0.006;
+    context.translate(star.x, star.y);
+    context.rotate(star.rotation);
+    context.globalAlpha = star.opacity;
+    context.strokeStyle = "#dceaff";
+    context.lineWidth = Math.max(0.7, star.size * 0.55);
+    context.shadowColor = "#9fcaff";
+    context.shadowBlur = 8;
+    context.lineCap = "round";
 
-      if (f.y > height + 10) {
-        f.y = -10;
-        f.x = Math.random() * width;
+    for (let arm = 0; arm < 4; arm++) {
+      context.beginPath();
+      context.moveTo(-star.size * 2.1, 0);
+      context.lineTo(star.size * 2.1, 0);
+      context.stroke();
+      context.rotate(Math.PI / 4);
+    }
+
+    context.restore();
+  }
+
+  function animate() {
+    context.clearRect(0, 0, width, height);
+
+    stars.forEach(star => {
+      star.y += star.speed;
+      star.x += star.drift + Math.sin(star.y * 0.012) * 0.22;
+      star.rotation += star.rotationSpeed;
+
+      if (star.y > height + 15) {
+        Object.assign(star, createStar(false));
       }
 
-      if (f.x > width + 10) f.x = -10;
-      if (f.x < -10) f.x = width + 10;
+      if (star.x > width + 15) star.x = -10;
+      if (star.x < -15) star.x = width + 10;
 
-      ctx.save();
-
-      ctx.translate(f.x, f.y);
-      ctx.rotate(f.rotation);
-      ctx.globalAlpha = f.opacity;
-
-      ctx.strokeStyle = '#dceaff';
-      ctx.lineWidth = f.size * 0.65;
-      ctx.shadowColor = '#9fcaff';
-      ctx.shadowBlur = 7;
-
-      /* Four-armed winter star */
-      for (let i = 0; i < 4; i++) {
-        ctx.rotate(Math.PI / 4);
-        ctx.beginPath();
-        ctx.moveTo(-f.size * 2, 0);
-        ctx.lineTo(f.size * 2, 0);
-        ctx.stroke();
-      }
-
-      ctx.restore();
+      drawStar(star);
     });
 
-    requestAnimationFrame(draw);
+    animationFrame = requestAnimationFrame(animate);
   }
 
-  window.addEventListener('resize', resize);
+  window.addEventListener("resize", resizeCanvas);
 
-  resize();
-  draw();
+  resizeCanvas();
+  animate();
+
+  window.addEventListener("pagehide", () => {
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+  });
 }
 
-/* ---------------- INITIALIZE APP ---------------- */
+/* =========================================
+   INITIALIZE APPLICATION
+========================================= */
 
-fillCategories();
-renderDashboard();
-renderCatalog();
-renderWallet();
-renderTickets();
-navigate();
-initSnow();
+function initializeApp() {
+  fillCategories();
+  renderDashboard();
+  renderCatalog();
+  renderWallet();
+  renderTickets();
+
+  const initialPage = (window.location.hash || "#dashboard").slice(1);
+  navigateTo(initialPage);
+
+  initSnow();
+}
+
+initializeApp();
