@@ -804,3 +804,87 @@ td {
     background: rgba(255,255,255,.96);
   }
 }
+
+/* =================================
+   BOOSTLY - PREMIUM WINTER EFFECTS
+================================= */
+
+body {
+    background:
+        radial-gradient(circle at 10% 10%, rgba(164, 140, 255, .13), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(100, 190, 255, .13), transparent 30%),
+        #f5f7ff;
+}
+
+/* Glass-style cards */
+.stat-card,
+.panel,
+.form-panel,
+.support-form-panel,
+.add-funds-panel {
+    transition: transform .3s ease, box-shadow .3s ease;
+    box-shadow: 0 8px 28px rgba(76, 83, 140, .07);
+}
+
+.stat-card:hover,
+.panel:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 35px rgba(103, 83, 190, .14);
+}
+
+/* Buttons */
+button,
+.btn,
+.primary-btn {
+    transition: all .25s ease;
+}
+
+button:hover,
+.btn:hover,
+.primary-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 8px 22px rgba(118, 87, 232, .22);
+}
+
+/* Links */
+a {
+    transition: color .2s ease;
+}
+
+/* Smooth entrance */
+.stat-card,
+.panel {
+    animation: boostlyAppear .65s ease both;
+}
+
+@keyframes boostlyAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Snow canvas */
+#boostly-snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
