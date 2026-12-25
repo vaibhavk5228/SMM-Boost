@@ -58,6 +58,19 @@
   <script src="app.js"></script>
 
 
+<!-- BOOSTLY FALLING WINTER STARS EFFECT -->
+<canvas id="boostly-snow"></canvas>
+
+<style>
+    #boostly-snow {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+    }
+</style>
 
 <script>
 (() => {
@@ -67,71 +80,61 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let width, height, stars = [];
+    let width, height;
+    let stars = [];
 
     function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
         width = window.innerWidth;
         height = window.innerHeight;
 
         canvas.width = width * dpr;
         canvas.height = height * dpr;
-        canvas.style.width = width + "px";
-        canvas.style.height = height + "px";
+
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        stars = Array.from({ length: Math.min(90, Math.floor(width / 14)) }, () => ({
+        stars = Array.from({ length: 75 }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
-            size: Math.random() * 5 + 3,
-            speed: Math.random() * 1 + .35,
-            drift: Math.random() * .7 - .35,
-            opacity: Math.random() * .55 + .3,
-            rotation: Math.random() * Math.PI
+            speed: Math.random() * 1.1 + 0.4,
+            size: Math.random() * 9 + 9,
+            opacity: Math.random() * 0.55 + 0.3,
+            drift: Math.random() * 0.6 - 0.3
         }));
-    }
-
-    function drawStar(x, y, size, rotation) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(rotation);
-        ctx.beginPath();
-        ctx.moveTo(0, -size);
-        ctx.lineTo(size * .22, -size * .22);
-        ctx.lineTo(size, 0);
-        ctx.lineTo(size * .22, size * .22);
-        ctx.lineTo(0, size);
-        ctx.lineTo(-size * .22, size * .22);
-        ctx.lineTo(-size, 0);
-        ctx.lineTo(-size * .22, -size * .22);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
     }
 
     function animate() {
         ctx.clearRect(0, 0, width, height);
 
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = "bold 16px Arial";
+
         stars.forEach(star => {
-            ctx.fillStyle = `rgba(125, 150, 220, ${star.opacity})`;
+            ctx.globalAlpha = star.opacity;
+            ctx.fillStyle = "#9bb8ee";
             ctx.shadowBlur = 7;
             ctx.shadowColor = "#b9caff";
 
-            drawStar(star.x, star.y, star.size, star.rotation);
+            ctx.font = `${star.size}px Arial`;
+            ctx.fillText("✦", star.x, star.y);
 
             star.y += star.speed;
-            star.x += star.drift;
-            star.rotation += .003;
+            star.x += star.drift + Math.sin(star.y / 40) * 0.2;
 
-            if (star.y > height + 10) {
-                star.y = -10;
+            if (star.y > height + 20) {
+                star.y = -20;
                 star.x = Math.random() * width;
             }
+
             if (star.x > width + 10) star.x = -10;
             if (star.x < -10) star.x = width + 10;
         });
 
+        ctx.globalAlpha = 1;
         ctx.shadowBlur = 0;
+
         requestAnimationFrame(animate);
     }
 
@@ -141,10 +144,13 @@
     }
 
     window.addEventListener("resize", resize);
+
     resize();
     animate();
 })();
 </script>
+</body>
+
 
 
 </body>
