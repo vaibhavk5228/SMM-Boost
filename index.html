@@ -5,15 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080914">
-  <meta name="description" content="BOOSTLY - Next-generation social media growth dashboard">
+  <meta name="description" content="BOOSTLY - Premium Social Media Growth Dashboard">
   <title>BOOSTLY | Social Growth Platform</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+
   <canvas id="boostly-snow"></canvas>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
@@ -21,353 +23,268 @@
 
   <div class="app-shell">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="brand">
-        <div class="brand-symbol">B</div>
-        <div class="brand-name">BOOST<span>LY</span><small>GROWTH ENGINE</small></div>
+        <div class="brand-icon">B</div>
+        <div>
+          <h2>BOOSTLY<span>.</span></h2>
+          <small>SOCIAL GROWTH</small>
+        </div>
       </div>
 
-      <div class="sidebar-label">WORKSPACE</div>
+      <div class="profile-card">
+        <div class="avatar">B</div>
+        <div>
+          <strong>Welcome back!</strong>
+          <small>Demo Account</small>
+        </div>
+        <span class="online-dot"></span>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
       <nav class="navigation">
-        <button class="nav-link active" data-page="dashboard">
-          <span class="nav-icon">◈</span><span>Dashboard</span><span class="nav-arrow">›</span>
-        </button>
-        <button class="nav-link" data-page="new-order">
-          <span class="nav-icon">＋</span><span>New Order</span>
-        </button>
-        <button class="nav-link" data-page="services">
-          <span class="nav-icon">▦</span><span>Services</span>
-        </button>
-        <button class="nav-link" data-page="orders">
-          <span class="nav-icon">◷</span><span>My Orders</span>
-        </button>
+        <a href="#dashboard" class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</a>
+        <a href="#new-order" class="nav-link" data-page="new-order"><span>＋</span> New Order</a>
+        <a href="#services" class="nav-link" data-page="services"><span>◈</span> Services</a>
+        <a href="#orders" class="nav-link" data-page="orders"><span>▤</span> Order History</a>
       </nav>
 
-      <div class="sidebar-label">ACCOUNT</div>
+      <div class="nav-label">ACCOUNT</div>
       <nav class="navigation">
-        <button class="nav-link" data-page="wallet">
-          <span class="nav-icon">◉</span><span>Wallet</span>
-        </button>
-        <button class="nav-link" data-page="support">
-          <span class="nav-icon">✧</span><span>Support</span>
-        </button>
-        <button class="nav-link" data-page="faq">
-          <span class="nav-icon">?</span><span>FAQs</span>
-        </button>
+        <a href="#wallet" class="nav-link" data-page="wallet"><span>◉</span> Add Funds</a>
+        <a href="#support" class="nav-link" data-page="support"><span>✉</span> Support</a>
+        <a href="#faq" class="nav-link" data-page="faq"><span>?</span> FAQ</a>
       </nav>
 
       <div class="sidebar-bottom">
-        <div class="sidebar-promo">
-          <div class="promo-orb">✦</div>
-          <h3>Level up your growth</h3>
-          <p>Build your social presence with smarter tools.</p>
-          <button class="promo-button" data-page="services">Explore services ↗</button>
+        <div class="support-mini">
+          <div class="support-icon">✦</div>
+          <strong>Need assistance?</strong>
+          <p>Our support team is here to help.</p>
+          <a href="#support">Get support →</a>
         </div>
-        <div class="profile">
-          <div class="profile-avatar">B</div>
-          <div><strong>BOOSTLY USER</strong><small>Standard account</small></div>
-          <span class="profile-dots">•••</span>
-        </div>
+        <div class="sidebar-footer">© 2026 BOOSTLY</div>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main-content">
-
       <header class="topbar">
         <div class="topbar-left">
-          <button id="menuToggle" class="menu-toggle">☰</button>
-          <div class="breadcrumb"><span>Workspace</span><span>/</span><strong id="crumb">Dashboard</strong></div>
+          <button class="icon-button menu-toggle" id="menuToggle">☰</button>
+          <div>
+            <div class="breadcrumb">Workspace / <strong id="crumb">Overview</strong></div>
+            <h1 id="pageHeading">Dashboard Overview</h1>
+          </div>
         </div>
+
         <div class="topbar-right">
-          <div class="live-indicator"><span></span> SYSTEM ONLINE</div>
-          <button class="icon-button" aria-label="Notifications">♧<i></i></button>
-          <div class="top-user"><div class="profile-avatar">B</div><span>My Account</span></div>
+          <div class="status-pill"><span></span> All systems operational</div>
+          <button class="icon-button notification-button" id="notificationBtn">♧</button>
+          <div class="top-avatar">B</div>
         </div>
       </header>
 
-      <div class="content-area">
+      <div class="content-wrapper">
 
         <!-- DASHBOARD -->
         <section class="page active" id="page-dashboard">
           <div class="hero-banner">
             <div class="hero-content">
-              <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR GROWTH COMMAND CENTER</div>
-              <h1>Make your social<br>presence <span>unstoppable.</span></h1>
-              <p>One platform. Every network. Unlimited possibilities. Take control of your social media growth.</p>
-              <div class="hero-actions">
-                <button class="primary-button" data-page="new-order">＋ Create New Order <span>↗</span></button>
-                <button class="secondary-button" data-page="services">Explore Services</button>
-              </div>
-              <div class="hero-trust"><span>✦</span> SMART SOCIAL GROWTH <span class="trust-divider">|</span> BUILT FOR SCALE</div>
+              <span class="eyebrow">✦ YOUR GROWTH STARTS HERE</span>
+              <h2>Scale your social presence.<br><span>Smarter. Faster. Better.</span></h2>
+              <p>Manage your campaigns, track orders and grow your digital presence from one powerful dashboard.</p>
+              <a href="#new-order" class="primary-btn">Create New Order <span>↗</span></a>
             </div>
-
-            <div class="hero-visual">
+            <div class="hero-orbit">
               <div class="orbit orbit-one"></div>
               <div class="orbit orbit-two"></div>
-              <div class="orbit orbit-three"></div>
-              <div class="hero-core"><span>B</span><small>BOOSTLY</small></div>
-              <div class="floating-chip chip-one"><span class="chip-icon">↗</span><div><strong>Growth mode</strong><small>Activated</small></div></div>
-              <div class="floating-chip chip-two"><span class="chip-icon">✦</span><div><strong>Smart engine</strong><small>Ready to scale</small></div></div>
-              <div class="floating-chip chip-three"><span class="chip-icon">◎</span><div><strong>All platforms</strong><small>One dashboard</small></div></div>
+              <div class="orbit-core">B</div>
+              <div class="orbit-dot dot-one"></div>
+              <div class="orbit-dot dot-two"></div>
+              <div class="orbit-dot dot-three"></div>
             </div>
-            <div class="hero-grid"></div>
           </div>
 
           <div class="section-heading">
-            <div><div class="eyebrow">OVERVIEW</div><h2>Your performance at a glance</h2></div>
-            <div class="period-label">ALL-TIME ACTIVITY <span>⌄</span></div>
+            <div><span class="eyebrow">OVERVIEW</span><h2>Your workspace</h2></div>
+            <span class="live-label">● LIVE STATISTICS</span>
           </div>
 
           <div class="stats-grid">
-            <div class="stat-card stat-purple">
-              <div class="stat-top"><span>Total Orders</span><span class="stat-icon">▤</span></div>
-              <h3 id="statOrders">0</h3>
-              <div class="stat-bottom"><span class="stat-change">↗ Your activity</span><span class="stat-note">All time</span></div>
-              <div class="stat-decoration"></div>
+            <div class="stat-card">
+              <div class="stat-top"><span>Total Orders</span><span class="stat-icon purple">▤</span></div>
+              <h3 id="statOrders">0</h3><small>All time orders</small>
             </div>
-            <div class="stat-card stat-blue">
-              <div class="stat-top"><span>Total Spent</span><span class="stat-icon">₹</span></div>
-              <h3 id="statSpent">₹0</h3>
-              <div class="stat-bottom"><span class="stat-change">◈ Wallet activity</span><span class="stat-note">All time</span></div>
-              <div class="stat-decoration"></div>
+            <div class="stat-card">
+              <div class="stat-top"><span>In Progress</span><span class="stat-icon blue">◷</span></div>
+              <h3 id="statProgress">0</h3><small>Currently processing</small>
             </div>
-            <div class="stat-card stat-cyan">
-              <div class="stat-top"><span>Completed Orders</span><span class="stat-icon">✓</span></div>
-              <h3 id="statCompleted">0</h3>
-              <div class="stat-bottom"><span class="stat-change">✦ Successfully done</span><span class="stat-note">All time</span></div>
-              <div class="stat-decoration"></div>
+            <div class="stat-card">
+              <div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div>
+              <h3 id="statCompleted">0</h3><small>Successfully delivered</small>
             </div>
-            <div class="stat-card stat-pink">
-              <div class="stat-top"><span>Wallet Balance</span><span class="stat-icon">◉</span></div>
-              <h3 id="statBalance">₹0</h3>
-              <div class="stat-bottom"><span class="stat-change">◎ Available balance</span><span class="stat-note">Current</span></div>
-              <div class="stat-decoration"></div>
+            <div class="stat-card">
+              <div class="stat-top"><span>Wallet Balance</span><span class="stat-icon orange">₹</span></div>
+              <h3 id="statBalance">₹0.00</h3><small>Available balance</small>
             </div>
           </div>
 
           <div class="dashboard-grid">
-            <div class="panel activity-panel">
-              <div class="panel-heading"><div><div class="eyebrow">YOUR JOURNEY</div><h3>Growth activity</h3></div><span class="panel-menu">•••</span></div>
-              <div class="chart-summary"><strong>Performance overview</strong><span class="chart-caption">Illustrative activity visualization</span></div>
-              <div class="chart-area">
-                <div class="chart-y-labels"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
-                <div class="chart">
-                  <div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div>
-                  <svg viewBox="0 0 600 190" preserveAspectRatio="none" class="chart-svg">
-                    <defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9b7cff" stop-opacity=".35"/><stop offset="100%" stop-color="#9b7cff" stop-opacity="0"/></linearGradient></defs>
-                    <path d="M0 155 C40 145 55 115 95 125 S150 95 190 112 S240 65 280 88 S330 48 370 70 S420 30 460 55 S530 15 600 25 L600 190 L0 190 Z" fill="url(#chartFill)"/>
-                    <path d="M0 155 C40 145 55 115 95 125 S150 95 190 112 S240 65 280 88 S330 48 370 70 S420 30 460 55 S530 15 600 25" fill="none" stroke="#a88aff" stroke-width="3" stroke-linecap="round"/>
-                    <circle cx="460" cy="55" r="5" fill="#d6c6ff" stroke="#9b7cff" stroke-width="3"/>
-                  </svg>
-                  <div class="chart-x-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-                </div>
-              </div>
-              <div class="chart-footer"><span><i class="legend-dot"></i> Growth activity</span><span>Visual preview · Not live analytics</span></div>
+            <div class="panel recent-panel">
+              <div class="panel-heading"><div><h3>Recent Orders</h3><p>Your latest activity</p></div><a href="#orders">View all →</a></div>
+              <div id="recentOrders" class="recent-orders"></div>
             </div>
-
             <div class="panel quick-panel">
-              <div class="panel-heading"><div><div class="eyebrow">QUICK ACCESS</div><h3>Jump right in</h3></div></div>
-              <button class="quick-action" data-page="new-order"><span class="quick-icon purple">＋</span><span><strong>Create an order</strong><small>Start your next campaign</small></span><b>↗</b></button>
-              <button class="quick-action" data-page="services"><span class="quick-icon blue">▦</span><span><strong>Browse services</strong><small>Discover what's available</small></span><b>↗</b></button>
-              <button class="quick-action" data-page="orders"><span class="quick-icon cyan">◷</span><span><strong>Track orders</strong><small>Check your order progress</small></span><b>↗</b></button>
-              <button class="quick-action" data-page="wallet"><span class="quick-icon pink">₹</span><span><strong>Manage wallet</strong><small>View your balance</small></span><b>↗</b></button>
+              <div class="panel-heading"><div><h3>Quick Actions</h3><p>Get things done faster</p></div></div>
+              <a href="#new-order" class="quick-action"><span class="quick-icon purple">＋</span><span><strong>Create an order</strong><small>Start a new campaign</small></span><b>→</b></a>
+              <a href="#wallet" class="quick-action"><span class="quick-icon green">₹</span><span><strong>Add funds</strong><small>Recharge your wallet</small></span><b>→</b></a>
+              <a href="#services" class="quick-action"><span class="quick-icon blue">◈</span><span><strong>Explore services</strong><small>Discover all services</small></span><b>→</b></a>
             </div>
-          </div>
-
-          <div class="panel recent-panel">
-            <div class="panel-heading"><div><div class="eyebrow">LATEST ACTIVITY</div><h3>Recent orders</h3></div><button class="text-button" data-page="orders">View all orders ↗</button></div>
-            <div id="recentOrders" class="table-wrap"></div>
           </div>
         </section>
 
         <!-- NEW ORDER -->
         <section class="page" id="page-new-order">
-          <div class="page-intro"><div class="eyebrow">GET STARTED</div><h1>Create a <span>new order.</span></h1><p>Choose your service and launch your next growth campaign.</p></div>
+          <div class="section-heading"><div><span class="eyebrow">CAMPAIGN MANAGEMENT</span><h2>Create a new order</h2><p>Choose a service and configure your campaign.</p></div></div>
+
           <div class="order-layout">
-            <div class="panel order-panel">
-              <div class="panel-heading"><div><div class="eyebrow">ORDER CONFIGURATION</div><h3>Campaign details</h3></div><span class="step-badge">STEP 01</span></div>
-              <div id="orderForm">
-                <div class="form-group"><label for="platform">Select platform</label><select id="platform"><option value="">Choose platform</option><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>Telegram</option><option>X / Twitter</option></select></div>
-                <div class="form-group"><label for="service">Select service</label><select id="service"><option value="">Choose a service</option><option>Followers</option><option>Likes</option><option>Views</option><option>Comments</option><option>Subscribers</option></select></div>
-                <div class="form-group"><label for="link">Target link</label><input id="link" type="url" placeholder="https://www.instagram.com/yourprofile/"></div>
-                <div class="form-group"><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" placeholder="Enter quantity"></div>
-                <div class="form-group"><label for="notes">Additional notes <span class="optional">(optional)</span></label><textarea id="notes" rows="3" placeholder="Any specific instructions?"></textarea></div>
-                <button class="primary-button full-button" id="placeOrder">Place Order <span>→</span></button>
-              </div>
+            <div class="panel form-panel">
+              <div class="panel-heading"><div><h3>Order Configuration</h3><p>Enter the details below</p></div><span class="step-badge">STEP 01</span></div>
+
+              <form id="orderForm">
+                <div class="form-group">
+                  <label for="platformSelect">Select Platform</label>
+                  <select id="platformSelect" required>
+                    <option value="">Choose a platform</option>
+                    <option>Instagram</option><option>YouTube</option><option>Facebook</option><option>TikTok</option><option>Telegram</option><option>X (Twitter)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="categorySelect">Select Category</label>
+                  <select id="categorySelect" required><option value="">Choose a category</option></select>
+                </div>
+
+                <div class="form-group">
+                  <label for="serviceSelect">Select Service</label>
+                  <select id="serviceSelect" required><option value="">Select a service</option></select>
+                </div>
+
+                <div class="service-description" id="serviceDescription">Service details, delivery limits and rate will appear here.</div>
+
+                <div class="form-group">
+                  <label for="orderLink">Target Link / Username</label>
+                  <input type="url" id="orderLink" placeholder="https://example.com/your-profile" required>
+                  <small>Enter the public profile or post URL.</small>
+                </div>
+
+                <div class="form-group">
+                  <label for="quantity">Quantity</label>
+                  <input type="number" id="quantity" placeholder="Enter quantity" min="1" required>
+                  <small id="quantityHint">Select a service to view limits.</small>
+                </div>
+
+                <div class="charge-row"><span>Estimated charge</span><strong id="charge">₹0.00</strong></div>
+                <button type="submit" class="primary-btn full-btn">Continue to Review <span>→</span></button>
+              </form>
             </div>
-            <div class="panel order-info">
-              <div class="eyebrow">ORDER INSIGHT</div><h3>Growth starts here.</h3>
-              <p>Configure your campaign and review your details before placing an order.</p>
-              <div class="info-feature"><span>✦</span><div><strong>Simple workflow</strong><small>Choose, configure and submit.</small></div></div>
-              <div class="info-feature"><span>◈</span><div><strong>Centralized tracking</strong><small>Monitor orders from one place.</small></div></div>
-              <div class="info-feature"><span>◎</span><div><strong>Easy management</strong><small>Keep your campaigns organized.</small></div></div>
-              <div class="info-note">Demo interface. Service delivery is not connected.</div>
+
+            <div class="order-side">
+              <div class="panel summary-panel">
+                <div class="panel-heading"><div><h3>Order Summary</h3><p>Review your selection</p></div><span class="summary-icon">✦</span></div>
+                <div class="summary-line"><span>Service</span><strong id="summaryService">—</strong></div>
+                <div class="summary-line"><span>Quantity</span><strong id="summaryQty">—</strong></div>
+                <div class="summary-line"><span>Rate</span><strong id="summaryRate">—</strong></div>
+                <div class="summary-total"><span>Total charge</span><strong id="summaryCharge">₹0.00</strong></div>
+              </div>
+              <div class="info-card"><span>✧</span><div><strong>Before you order</strong><p>Make sure your profile or post is public and the submitted link is correct.</p></div></div>
             </div>
           </div>
         </section>
 
         <!-- SERVICES -->
         <section class="page" id="page-services">
-          <div class="page-intro"><div class="eyebrow">EXPLORE THE ECOSYSTEM</div><h1>Services built for <span>growth.</span></h1><p>Explore the services available across your favourite social platforms.</p></div>
-          <div class="service-grid">
-            <div class="service-card"><div class="service-symbol instagram">◎</div><span class="service-tag">POPULAR</span><h3>Instagram</h3><p>Build your presence and strengthen your profile.</p><div class="service-types"><span>Followers</span><span>Likes</span><span>Views</span><span>Comments</span></div><button class="service-button" data-page="new-order">Explore services ↗</button></div>
-            <div class="service-card"><div class="service-symbol youtube">▶</div><h3>YouTube</h3><p>Support your channel's visibility and engagement.</p><div class="service-types"><span>Subscribers</span><span>Views</span><span>Likes</span></div><button class="service-button" data-page="new-order">Explore services ↗</button></div>
-            <div class="service-card"><div class="service-symbol facebook">f</div><h3>Facebook</h3><p>Manage your page and community presence.</p><div class="service-types"><span>Followers</span><span>Likes</span><span>Views</span></div><button class="service-button" data-page="new-order">Explore services ↗</button></div>
-            <div class="service-card"><div class="service-symbol telegram">➤</div><h3>Telegram</h3><p>Grow your channel and community reach.</p><div class="service-types"><span>Members</span><span>Views</span><span>Reactions</span></div><button class="service-button" data-page="new-order">Explore services ↗</button></div>
-            <div class="service-card"><div class="service-symbol twitter">𝕏</div><h3>X / Twitter</h3><p>Expand your content visibility and audience.</p><div class="service-types"><span>Followers</span><span>Likes</span><span>Views</span></div><button class="service-button" data-page="new-order">Explore services ↗</button></div>
+          <div class="section-heading"><div><span class="eyebrow">SERVICE DIRECTORY</span><h2>Explore our services</h2><p>Find the right solution for your social media goals.</p></div></div>
+          <div class="panel catalog-panel">
+            <div class="catalog-toolbar">
+              <input type="search" id="serviceSearch" placeholder="Search services...">
+              <select id="serviceFilter"><option value="">All platforms</option><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>TikTok</option><option>Telegram</option><option>X (Twitter)</option></select>
+            </div>
+            <div id="serviceCatalog" class="service-catalog"></div>
           </div>
         </section>
 
         <!-- ORDERS -->
         <section class="page" id="page-orders">
-          <div class="page-intro"><div class="eyebrow">CAMPAIGN MANAGEMENT</div><h1>Your <span>orders.</span></h1><p>View and manage your order history.</p></div>
-          <div class="panel"><div class="panel-heading"><div><div class="eyebrow">ORDER HISTORY</div><h3>All orders</h3></div><span class="step-badge">LIVE IN DEMO</span></div><div id="ordersTable" class="table-wrap"></div></div>
+          <div class="section-heading"><div><span class="eyebrow">ORDER MANAGEMENT</span><h2>Order history</h2><p>Track and manage all your campaigns.</p></div></div>
+          <div class="panel table-panel">
+            <div class="panel-heading"><div><h3>All Orders</h3><p id="orderCount">0 orders found</p></div><select id="orderStatusFilter"><option value="">All statuses</option><option>Pending</option><option>In progress</option><option>Completed</option><option>Cancelled</option></select></div>
+            <div class="table-scroll"><table><thead><tr><th>ORDER ID</th><th>SERVICE</th><th>QUANTITY</th><th>CHARGE</th><th>STATUS</th><th>DATE</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
+          </div>
         </section>
 
         <!-- WALLET -->
         <section class="page" id="page-wallet">
-          <div class="page-intro"><div class="eyebrow">PAYMENTS & BALANCE</div><h1>Your digital <span>wallet.</span></h1><p>Keep track of your balance and transactions.</p></div>
-          <div class="wallet-grid">
-            <div class="wallet-card"><div class="wallet-card-top"><span>AVAILABLE BALANCE</span><span>◉</span></div><h2 id="walletBalance">₹0.00</h2><div class="wallet-card-bottom"><span>BOOSTLY WALLET</span><span>✦ SECURE</span></div></div>
-            <div class="panel wallet-add"><div class="eyebrow">ADD FUNDS</div><h3>Top up your wallet</h3><p>Enter an amount to simulate adding funds to your demo wallet.</p><div class="form-group"><label for="addAmount">Amount (₹)</label><input id="addAmount" type="number" min="1" placeholder="Enter amount"></div><button class="primary-button full-button" id="addFunds">Add Funds +</button><small class="wallet-disclaimer">Demo only. No actual payment will be processed.</small></div>
+          <div class="section-heading"><div><span class="eyebrow">PAYMENT CENTER</span><h2>Wallet & funds</h2><p>Manage your demo wallet balance.</p></div></div>
+          <div class="wallet-layout">
+            <div class="wallet-card"><span>AVAILABLE BALANCE</span><h2 id="walletBalance">₹0.00</h2><p>Demo account wallet</p><div class="wallet-decoration">₹</div></div>
+            <div class="panel add-funds-panel"><div class="panel-heading"><div><h3>Add funds</h3><p>Select a demo amount</p></div></div>
+              <div class="amount-options"><button data-amount="100">₹100</button><button data-amount="250">₹250</button><button data-amount="500">₹500</button><button data-amount="1000">₹1,000</button></div>
+              <div class="form-group"><label for="customAmount">Custom amount</label><input type="number" id="customAmount" placeholder="Enter amount" min="1"></div>
+              <button class="primary-btn full-btn" id="addFundsBtn">Add to Demo Wallet →</button>
+              <small class="demo-note">Demo only. No real payment is collected.</small>
+            </div>
           </div>
-          <div class="panel transaction-panel"><div class="panel-heading"><div><div class="eyebrow">ACCOUNT ACTIVITY</div><h3>Transactions</h3></div></div><div id="transactionsList"></div></div>
+          <div class="panel transaction-panel"><div class="panel-heading"><div><h3>Transaction History</h3><p>Your recent wallet activity</p></div></div><div id="transactionsList"></div></div>
         </section>
 
         <!-- SUPPORT -->
         <section class="page" id="page-support">
-          <div class="page-intro"><div class="eyebrow">WE'RE HERE TO HELP</div><h1>Let's solve it <span>together.</span></h1><p>Have a question? Send us a support request.</p></div>
+          <div class="section-heading"><div><span class="eyebrow">WE'RE HERE TO HELP</span><h2>Support center</h2><p>Send a message to our demo support desk.</p></div></div>
           <div class="support-layout">
-            <div class="panel support-form"><div class="eyebrow">CONTACT SUPPORT</div><h3>Submit a ticket</h3>
-              <div class="form-group"><label for="supportSubject">Subject</label><input id="supportSubject" type="text" placeholder="What do you need help with?"></div>
-              <div class="form-group"><label for="supportCategory">Category</label><select id="supportCategory"><option value="">Select category</option><option>Order issue</option><option>Payment issue</option><option>Account issue</option><option>Other</option></select></div>
-              <div class="form-group"><label for="supportMessage">Message</label><textarea id="supportMessage" rows="5" placeholder="Describe your issue..."></textarea></div>
-              <button class="primary-button full-button" id="submitTicket">Submit Ticket →</button>
+            <div class="panel support-form-panel"><div class="panel-heading"><div><h3>Create a support ticket</h3><p>Describe how we can help.</p></div></div>
+              <form id="supportForm">
+                <div class="form-group"><label for="ticketSubject">Subject</label><input id="ticketSubject" placeholder="Briefly describe your issue" required></div>
+                <div class="form-group"><label for="ticketTopic">Topic</label><select id="ticketTopic" required><option value="">Choose a topic</option><option>Order issue</option><option>Payment issue</option><option>Service inquiry</option><option>Other</option></select></div>
+                <div class="form-group"><label for="ticketMessage">Message</label><textarea id="ticketMessage" rows="5" placeholder="Tell us more..." required></textarea></div>
+                <button class="primary-btn" type="submit">Submit Ticket →</button>
+              </form>
             </div>
-            <div class="panel support-side"><div class="support-orb">✧</div><h3>Need a hand?</h3><p>Tell us what you're facing. We're here to make your experience smoother.</p><div class="support-detail"><span>◷</span><div><strong>Support requests</strong><small>Keep track of your queries.</small></div></div><div class="support-detail"><span>◎</span><div><strong>Organized assistance</strong><small>Get help in one place.</small></div></div></div>
+            <div class="panel tickets-panel"><div class="panel-heading"><div><h3>Your Tickets</h3><p>Previous support requests</p></div></div><div id="ticketsList"></div></div>
           </div>
         </section>
 
         <!-- FAQ -->
         <section class="page" id="page-faq">
-          <div class="page-intro"><div class="eyebrow">HELP CENTER</div><h1>Frequently asked <span>questions.</span></h1><p>Quick answers to help you navigate BOOSTLY.</p></div>
-          <div class="faq-list">
-            <details class="faq-item"><summary>What is BOOSTLY?<span>＋</span></summary><p>BOOSTLY is a demo social media marketing dashboard designed to organize services, orders, wallet activity and support in one interface.</p></details>
-            <details class="faq-item"><summary>How can I create a new order?<span>＋</span></summary><p>Open New Order, select a platform and service, enter the target link and quantity, then submit the form.</p></details>
-            <details class="faq-item"><summary>Where can I track my orders?<span>＋</span></summary><p>Visit My Orders from the sidebar to view your order history.</p></details>
-            <details class="faq-item"><summary>How does the wallet work?<span>＋</span></summary><p>The demo wallet lets you simulate adding funds and viewing transactions. It does not process real payments.</p></details>
-            <details class="faq-item"><summary>How do I contact support?<span>＋</span></summary><p>Visit the Support page, fill in your subject and message, and submit a demo support ticket.</p></details>
+          <div class="section-heading"><div><span class="eyebrow">HELP & INFORMATION</span><h2>Frequently asked questions</h2><p>Quick answers to common questions.</p></div></div>
+          <div class="panel faq-panel">
+            <details><summary>What is BOOSTLY?</summary><p>BOOSTLY is a demo social media marketing panel interface designed to showcase order management and social growth services.</p></details>
+            <details><summary>How do I create a new order?</summary><p>Open New Order, select a platform, category and service, enter your target link and quantity, then review your order.</p></details>
+            <details><summary>How can I add funds?</summary><p>Visit Add Funds and choose a demo amount. No real payment is processed.</p></details>
+            <details><summary>Where can I track my orders?</summary><p>Visit Order History to view orders and their current demo statuses.</p></details>
+            <details><summary>How can I contact support?</summary><p>Open Support Center and submit a ticket with your question.</p></details>
           </div>
         </section>
 
+        <footer class="main-footer"><span>© 2026 BOOSTLY. All rights reserved.</span><span>Built for smarter social growth. ✦</span></footer>
       </div>
-
-      <footer class="footer"><span>© 2026 BOOSTLY. All rights reserved.</span><span>ENGINEERED FOR SOCIAL GROWTH <b>✦</b></span></footer>
     </main>
   </div>
 
-  <!-- TOAST -->
-  <div id="toast" class="toast"></div>
-
-  <!-- CONFIRMATION MODAL -->
-  <div id="confirmModal" class="modal">
-    <div class="modal-card">
-      <button id="modalClose" class="modal-close">×</button>
+  <!-- ORDER CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">×</button>
       <div class="modal-symbol">✦</div>
-      <h3>Confirm your action</h3>
-      <p id="modalMessage">Are you sure you want to continue?</p>
-      <div class="modal-actions"><button id="modalCancel" class="secondary-button">Cancel</button><button id="modalConfirm" class="primary-button">Confirm</button></div>
+      <h2>Confirm your order</h2>
+      <p>Please review your order details before confirming.</p>
+      <div id="modalDetails"></div>
+      <div class="modal-actions"><button class="secondary-btn" id="cancelOrder">Go Back</button><button class="primary-btn" id="confirmOrder">Confirm Order</button></div>
     </div>
   </div>
 
+  <div class="toast" id="toast"></div>
+
   <script src="app.js"></script>
-
-  <!-- FALLING WINTER STAR EFFECT -->
-  <script>
-  (() => {
-    const canvas = document.getElementById("boostly-snow");
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let stars = [];
-    let width = 0;
-    let height = 0;
-    let animationId;
-
-    const STAR_COUNT = window.innerWidth < 600 ? 24 : 65;
-
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = width + "px";
-      canvas.style.height = height + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function createStar(randomY = true) {
-      return {
-        x: Math.random() * width,
-        y: randomY ? Math.random() * height : -20,
-        size: Math.random() * 8 + 5,
-        speed: Math.random() * 0.8 + 0.25,
-        drift: Math.random() * 0.5 - 0.25,
-        opacity: Math.random() * 0.55 + 0.2,
-        rotation: Math.random() * Math.PI,
-        spin: (Math.random() - 0.5) * 0.012
-      };
-    }
-
-    function drawStar(star) {
-      ctx.save();
-      ctx.translate(star.x, star.y);
-      ctx.rotate(star.rotation);
-      ctx.globalAlpha = star.opacity;
-      ctx.shadowBlur = 12;
-      ctx.shadowColor = "#a78bfa";
-      ctx.fillStyle = "#c4b5fd";
-      ctx.font = `${star.size}px Arial`;
-      ctx.textAlign = "center";
-      ctx.fillText("✦", 0, 0);
-      ctx.restore();
-    }
-
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-
-      stars.forEach((star, index) => {
-        drawStar(star);
-        star.y += star.speed;
-        star.x += star.drift;
-        star.rotation += star.spin;
-
-        if (star.y > height + 25) stars[index] = createStar(false);
-        if (star.x > width + 15) star.x = -15;
-        if (star.x < -15) star.x = width + 15;
-      });
-
-      animationId = requestAnimationFrame(animate);
-    }
-
-    resize();
-    stars = Array.from({ length: STAR_COUNT }, () => createStar());
-    animate();
-
-    window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        cancelAnimationFrame(animationId);
-      } else {
-        animate();
-      }
-    });
-  })();
-  </script>
 </body>
 </html>
